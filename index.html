@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Barcelona | Més Que Un Club</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
+    <div class="progress-bar"></div>
+
+    <button id="scrollTopBtn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span style="color: var(--gold); font-weight: 800; font-size: 22px; letter-spacing: 1px;">FC BARCELONA</span>
+        </div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#mottos">Spirit</a></li>
+            <li><a href="#slider-section">Gallery</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#squad">Squad</a></li>
+            <li><a href="#trophies">Trophies</a></li>
+            <li><a href="#jersey">Jerseys</a></li>
+        </ul>
+        <button id="themeToggle" aria-label="Toggle Theme">☀️</button>
+    </nav>
+
+    <aside class="sidebar">
+        <h2>DASHBOARD</h2>
+        <a href="#home"><i class="fa-solid fa-house"></i> <span>Home</span></a>
+        <a href="#mottos"><i class="fa-solid fa-gavel"></i> <span>Club Spirit</span></a>
+        <a href="#slider-section"><i class="fa-solid fa-images"></i> <span>Gallery</span></a>
+        <a href="#squad"><i class="fa-solid fa-users"></i> <span>Current Squad</span></a>
+        <a href="#trophies"><i class="fa-solid fa-trophy"></i> <span>Trophy Cabinet</span></a>
+        <a href="#jersey"><i class="fa-solid fa-shirt"></i> <span>Kit Vault</span></a>
+    </aside>
+
+    <main id="home" class="hero" style="background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTVkVF2VAA9-6YENBO01L5n64YMSgSDz8MCh0hBPdxuQ&s=10') center center/cover;">
+        <div class="overlay">
+            <h1 class="float">MÉS QUE UN CLUB</h1>
+            <h3 class="glow">🔵🔴 VISCA BARÇA • VISCA CATALUNYA 🔴🔵</h3>
+            <p>Welcome to the ultimate digital stadium of the Blaugrana. Experience the heritage, track the elite current squad, and explore the golden timeline of the world's most passionate club football institution.</p>
+            <div class="hero-buttons">
+                <a href="#squad"><button type="button">Explore Squad</button></a>
+                <a href="#trophies"><button type="button">Trophy Room</button></a>
+            </div>
+        </div>
+    </main>
+
+    <section id="mottos" class="mottos observed-section">
+        <h2>Orgull Blaugrana</h2>
+        <div class="phrase-container">
+            <div class="phrase">Més Que Un Club</div>
+            <div class="phrase">Visca el Barça!</div>
+            <div class="phrase">Sempre Endavant!</div>
+            <div class="phrase">Un Equip. Una Família.</div>
+            <div class="phrase">Passió Blaugrana</div>
+            <div class="phrase">Sempre Units.</div>
+        </div>
+    </section>
+
+    <section id="slider-section" class="slider observed-section">
+        <div class="slides">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIF9prbZklS3R3J20co8WtEcxrGuK4_K-Di2cdHqP1dg&s=10" alt="Camp Nou Corner View">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTVkVF2VAA9-6YENBO01L5n64YMSgSDz8MCh0hBPdxuQ&s=10" alt="Camp Nou Panoramic">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIF9prbZklS3R3J20co8WtEcxrGuK4_K-Di2cdHqP1dg&s=10" alt="Barça Matches Background View">
+        </div>
+    </section>
+
+    <section class="featured observed-section">
+        <h2>Sempre Units, Sempre Català</h2>
+        <p>Founded in 1899, FC Barcelona stands as a symbol of cultural identity, beautiful fluid attacking football, and a legendary youth academy program. From historic European nights to generation-defining moments, this is where magic lives.</p>
+    </section>
+
+    <section id="dashboard" class="dashboard-cards observed-section">
+        <div class="card">
+            <h2>99k+</h2>
+            <h3>Stadium Capacity</h3>
+        </div>
+        <div class="card">
+            <h2>5x</h2>
+            <h3>UCL Winners</h3>
+        </div>
+        <div class="card">
+            <h2>32</h2>
+            <h3>Copas Del Rey</h3>
+        </div>
+    </section>
+
+    <section id="squad" class="featured observed-section" style="background: #0a1424; padding-top: 50px;">
+        <h2>Current Squad</h2>
+        <p style="font-size: 16px; margin-bottom: 20px;">Dynamically loaded elite line-up profiles</p>
+        <div id="squad-display" class="phrase-container" style="padding: 20px 0;">
+            </div>
+    </section>
+
+    <section id="trophies" class="counter-section observed-section">
+        <div class="counter-box">
+            <div class="counter" data-target="29">0</div>
+            <p>La Liga Titles</p>
+        </div>
+        <div class="counter-box">
+            <div class="counter" data-target="5">0</div>
+            <p>Champions Leagues</p>
+        </div>
+        <div class="counter-box">
+            <div class="counter" data-target="32">0</div>
+            <p>Copa Del Rey</p>
+        </div>
+        <div class="counter-box">
+            <div class="counter" data-target="15">0</div>
+            <p>Spanish Super Cups</p>
+        </div>
+    </section>
+
+    <section id="jersey" class="celebrate observed-section">
+        <h2 style="color: var(--gold); margin-bottom: 30px;">Kit Vault</h2>
+        <div class="phrase-container" style="margin-bottom: 40px;">
+            <div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMTU6VAeVmdTSfD_HwXL5iCuyUyN06hna8VAdzJ00_tw&s=10" alt="Home Kit" style="max-width: 100%; border-radius: 10px;"><h3>Home Kit</h3></div>
+            <div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgzmTnlCUqMdnzDkJDScs7ZnS1LhKy-HkzkOkHaIPpxA&s" alt="Away Kit" style="max-width: 100%; border-radius: 10px;"><h3>Away Kit</h3></div>
+            <div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREXaS9h2K0qLNVlgeXyQXhUlSHqGv5l8PvV6GlPMg9Zg&s=10" alt="Third Kit" style="max-width: 100%; border-radius: 10px;"><h3>Third Kit</h3></div>
+        </div>
+        <button id="celebrate" type="button">VISCA BARÇA!</button>
+    </section>
+
+    <section id="messi-tribute" class="messi-section observed-section">
+        <div class="messi-header">
+            <span class="gold-tag">EL LEGADO LENDARIO</span>
+            <h2>Lionel Messi: El Rey</h2>
+            <p>A tribute to the greatest to ever step onto the pitch at the Camp Nou. 778 Games. 672 Goals. Countless magical nights that reshaped football history forever.</p>
+        </div>
+
+        <div class="messi-grid">
+            <div class="messi-images">
+                <div class="messi-frame">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMeAr3G_jMA18VSYoRsjq7ijQZnIfja32Rpf8DFAQJJg&s=10" alt="Young Lionel Messi Rising Legend">
+                    <div class="frame-caption">The Beginning of Magic</div>
+                </div>
+                <div class="messi-frame">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqm7iIxWTiZrAg8H7qWzBYLHZqWWSwfYFY9gAQcEzHEA&s=10" alt="Messi Celebrating with Champions League Trophy">
+                    <div class="frame-caption">The Pinnacle of Glory</div>
+                </div>
+            </div>
+
+            <div class="messi-stats-container">
+                <div class="messi-stat-card">
+                    <h4>778</h4>
+                    <p>Total Appearances</p>
+                </div>
+                <div class="messi-stat-card">
+                    <h4>672</h4>
+                    <p>Blaugrana Goals</p>
+                </div>
+                <div class="messi-stat-card">
+                    <h4>305</h4>
+                    <p>Magical Assists</p>
+                </div>
+                <div class="messi-stat-card">
+                    <h4>35</h4>
+                    <p>Trophies Won</p>
+                </div>
+                <div class="messi-stat-card">
+                    <h4>10</h4>
+                    <p>La Liga Crowns</p>
+                </div>
+                <div class="messi-stat-card" style="border-color: var(--gold); box-shadow: 0 0 15px rgba(253, 185, 19, 0.2);">
+                    <h4 style="text-shadow: 0 0 10px var(--gold);">6x</h4>
+                    <p style="color: var(--gold); font-weight: 700;">Barça Ballon d'Ors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Més Que Un Club</h2>
+        <p>© 2026 Blaugrana Hub Fan Portal. Developed with complete Passion for FC Barcelona.</p>
+        <div class="footer-icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-youtube"></i>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

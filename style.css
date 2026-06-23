@@ -1,0 +1,833 @@
+/* ==========================================
+        FC BARCELONA FAN PORTAL
+        COMPLETE INTEGRATED STYLE.CSS
+==========================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================
+                RESET & CORE
+==========================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* 🎯 Prevents layout shifts and keeps smooth scroll tracking centered */
+section, main, footer {
+    scroll-margin-top: 80px; 
+}
+
+body {
+    background: #081223;
+    color: white;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ==========================================
+            CSS VARIABLES SYSTEM
+==========================================*/
+:root {
+    --blue: #004D98;
+    --red: #A50044;
+    --gold: #FDB913;
+    --white: #ffffff;
+    --dark: #081223;
+    --light: #f4f4f4;
+    --glass: rgba(255, 255, 255, 0.08);
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================
+            LIGHT MODE OVERRIDES
+==========================================*/
+body.light {
+    background: var(--light);
+    color: #111;
+}
+
+body.light .navbar {
+    background: rgba(255, 255, 255, 0.9);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.light .navbar ul li a {
+    color: #111;
+}
+
+body.light .sidebar {
+    background: #ffffff;
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.light .sidebar a {
+    color: #333;
+}
+
+body.light .hero::before {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+body.light .card,
+body.light .counter-box,
+body.light .phrase {
+    background: rgba(0, 0, 0, 0.04);
+    color: #111;
+}
+
+body.light .card h3 {
+    color: #222;
+}
+
+/* ==========================================
+            LOADING SCREEN
+==========================================*/
+.loader-wrapper {
+    position: fixed;
+    inset: 0;
+    background: #050B15;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 99999;
+    transition: opacity 0.4s ease;
+}
+
+.loader-wrapper.fade {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 5px solid rgba(255, 255, 255, 0.1);
+    border-top: 5px solid var(--gold);
+    animation: spin 1s linear infinite;
+}
+
+/* ==========================================
+            SCROLL PROGRESS BAR
+==========================================*/
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--blue), var(--red), var(--gold));
+    z-index: 10000;
+}
+
+/* ==========================================
+            NAVIGATION BAR
+==========================================*/
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(15px);
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    box-shadow: var(--shadow);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+nav ul li a:hover {
+    color: var(--gold);
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 3px;
+    background: var(--gold);
+    transition: 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+#themeToggle {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    background: linear-gradient(135deg, var(--blue), var(--red));
+    color: white;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#themeToggle:hover {
+    transform: rotate(180deg) scale(1.05);
+}
+
+/* ==========================================
+            SIDEBAR NAVIGATION
+==========================================*/
+.sidebar {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 250px;
+    height: calc(100vh - 80px);
+    background: rgba(5, 11, 21, 0.85);
+    backdrop-filter: blur(20px);
+    padding-top: 35px;
+    transition: width 0.3s ease;
+    z-index: 990;
+}
+
+.sidebar h2 {
+    text-align: center;
+    color: var(--gold);
+    margin-bottom: 25px;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    padding: 16px 30px;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    font-weight: 500;
+    gap: 15px;
+}
+
+.sidebar a i {
+    font-size: 18px;
+    width: 25px;
+    text-align: center;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background: linear-gradient(90deg, var(--blue), var(--red));
+    padding-left: 40px;
+    color: white;
+}
+
+/* ==========================================
+            HERO MAIN STAGE
+==========================================*/
+.hero {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.overlay {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+}
+
+.overlay h1 {
+    font-size: 72px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+    margin-bottom: 10px;
+}
+
+.overlay h3 {
+    font-size: 26px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.overlay p {
+    width: 800px;
+    max-width: 100%;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.8;
+    opacity: 0.95;
+    margin-bottom: 40px;
+}
+
+.hero-buttons button {
+    padding: 16px 40px;
+    margin: 10px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, var(--blue), var(--red));
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--shadow);
+}
+
+.hero-buttons button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(165, 0, 68, 0.35);
+}
+
+/* ==========================================
+            LAYOUT WRAPPERS
+==========================================*/
+.mottos, .slider, .dashboard-cards, .counter-section, .featured, .celebrate, footer {
+    margin-left: 250px;
+    transition: margin-left 0.3s ease;
+}
+
+/* ==========================================
+            MOTTO & CARD GRIDS
+==========================================*/
+.mottos {
+    padding: 90px 50px;
+    background: #091729;
+}
+
+.mottos h2 {
+    font-size: 40px;
+    margin-bottom: 45px;
+    color: var(--gold);
+}
+
+.phrase-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.phrase, .card, .counter-box {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 30px 20px;
+    border-radius: 18px;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.phrase {
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100px;
+}
+
+.phrase:hover, .card:hover, .counter-box:hover {
+    transform: translateY(-8px);
+    background: linear-gradient(135deg, var(--blue), var(--red));
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================
+            IMAGE GALLERY HORIZONTAL SLIDER
+==========================================*/
+.slider {
+    padding: 90px 40px;
+    background: #081223;
+}
+
+.slides {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    -webkit-overflow-scrolling: touch; /* Mobile physics tracking */
+}
+
+.slides img {
+    width: 500px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: transform 0.3s ease;
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+}
+
+.slides img:hover {
+    transform: scale(1.02);
+}
+
+/* ==========================================
+            DASHBOARD STAT CARDS
+==========================================*/
+.dashboard-cards {
+    padding: 100px 45px;
+    background: #0a1424;
+}
+
+.card h2 {
+    font-size: 55px;
+    margin-bottom: 10px;
+    color: var(--gold);
+}
+
+.card h3 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* ==========================================
+            TROPHY COUNTERS BOX
+==========================================*/
+.counter-section {
+    padding: 100px 40px;
+    background: #091729;
+}
+
+.counter {
+    font-size: 65px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.counter-box p {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ==========================================
+            DYNAMIC REVEAL CLASSES
+==========================================*/
+.observed-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.observed-section.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.featured {
+    padding: 100px 40px;
+    background: #081223;
+}
+
+.featured h2 {
+    font-size: 45px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.featured p {
+    width: 850px;
+    max-width: 100%;
+    margin: auto;
+    font-size: 20px;
+    line-height: 1.9;
+}
+
+/* ==========================================
+            CELEBRATE SECTION
+==========================================*/
+.celebrate {
+    padding: 90px 40px;
+    background: #091729;
+}
+
+#celebrate {
+    padding: 18px 50px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, var(--blue), var(--red));
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    margin-top: 10px;
+}
+
+#celebrate:hover {
+    transform: scale(1.04);
+    box-shadow: 0 15px 35px rgba(165, 0, 68, 0.4);
+}
+
+/* ==========================================
+            SCROLL TO TOP REVEAL BUTTON
+==========================================*/
+#scrollTopBtn {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, var(--blue), var(--red));
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    z-index: 1001;
+}
+
+#scrollTopBtn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+#scrollTopBtn:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(165, 0, 68, 0.4);
+}
+
+/* ==========================================
+            FOOTER STYLING
+==========================================*/
+footer {
+    background: #050B15;
+    padding: 60px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+footer h2 {
+    color: var(--gold);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    opacity: 0.8;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.footer-icons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    font-size: 22px;
+}
+
+.footer-icons i {
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s;
+}
+
+.footer-icons i:hover {
+    color: var(--gold);
+    transform: translateY(-4px);
+}
+
+/* ==========================================
+            UTILITY ANIMATIONS
+==========================================*/
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.float {
+    animation: floatAnim 4s ease-in-out infinite;
+}
+
+@keyframes floatAnim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.pulse {
+    animation: pulseAnim 2s infinite;
+}
+
+@keyframes pulseAnim {
+    0% { box-shadow: 0 0 0 0 rgba(253, 185, 19, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(253, 185, 19, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(253, 185, 19, 0); }
+}
+
+.glow-animation {
+    box-shadow: 0 0 25px rgba(253, 185, 19, 0.4) !important;
+    border-color: var(--gold) !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 8px; }
+::-webkit-scrollbar-track { background: #081223; }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--blue), var(--red)); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+::selection { background: var(--gold); color: black; }
+
+/* ==========================================
+          LIONEL MESSI TRIBUTE STYLES
+==========================================*/
+.messi-section {
+    padding: 100px 50px;
+    background: radial-gradient(circle at top right, rgba(253, 185, 19, 0.05), transparent 60%), #081223;
+    margin-left: 250px;
+    transition: margin-left 0.3s ease;
+}
+
+.messi-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.gold-tag {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 10px;
+    border: 1px solid var(--gold);
+    padding: 4px 12px;
+    border-radius: 4px;
+}
+
+.messi-header h2 {
+    font-size: 45px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, #ffffff, var(--gold));
+    
+    /* Corrected and complete text clipping architecture */
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.messi-header p {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.8;
+    opacity: 0.85;
+}
+
+/* Tribute Grid Layout */
+.messi-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Image Frames Container */
+.messi-images {
+    display: flex;
+    gap: 20px;
+}
+
+.messi-frame {
+    flex: 1;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.messi-frame img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.messi-frame:hover img {
+    transform: scale(1.05) rotate(0.5deg);
+}
+
+.frame-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 15px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold);
+    text-align: center;
+}
+
+/* Grid Matrix Stats Cards */
+.messi-stats-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.messi-stat-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 30px 20px;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.messi-stat-card h4 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.messi-stat-card p {
+    font-size: 14px;
+    opacity: 0.7;
+    font-weight: 500;
+}
+
+.messi-stat-card:hover {
+    background: rgba(253, 185, 19, 0.05);
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+/* Light Mode Overrides */
+body.light .messi-section {
+    background: radial-gradient(circle at top right, rgba(253, 185, 19, 0.1), transparent 60%), var(--light);
+}
+
+body.light .messi-header h2 {
+    background: linear-gradient(to right, #111111, var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+body.light .messi-stat-card {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light .messi-stat-card h4 { 
+    color: var(--blue); 
+}
+
+/* Responsive adjustments inside existing breakpoints */
+@media (max-width: 1200px) {
+    .messi-section { margin-left: 80px; }
+}
+
+@media (max-width: 992px) {
+    .messi-grid { grid-template-columns: 1fr; }
+    .messi-frame img { height: 320px; }
+}
+
+@media (max-width: 700px) {
+    .messi-section { margin-left: 0; padding: 60px 20px; }
+    .messi-images { flex-direction: column; }
+    .messi-frame img { height: 280px; }
+    .messi-stats-container { grid-template-columns: 1fr; }
+}
+/* ==========================================
+            MEDIA RESPONSIVENESS
+==========================================*/
+@media (max-width: 1200px) {
+    .sidebar { width: 80px; }
+    .sidebar h2, .sidebar a span { display: none; }
+    .sidebar a { justify-content: center; padding: 20px 0; }
+    .mottos, .slider, .dashboard-cards, .counter-section, .featured, .celebrate, footer {
+        margin-left: 80px;
+    }
+}
+
+@media (max-width: 900px) {
+    .overlay h1 { font-size: 52px; }
+    .overlay p { font-size: 16px; }
+    nav ul { display: none; }
+    .phrase-container { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative;
+        top: 0;
+        width: 100%;
+        height: auto;
+        padding: 15px 0;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .sidebar a { display: inline-flex; padding: 10px 20px; }
+    .mottos, .slider, .dashboard-cards, .counter-section, .featured, .celebrate, footer {
+        margin-left: 0;
+    }
+    .overlay h1 { font-size: 40px; }
+    .slides img { width: 340px; height: 220px; }
+}
+
+@media (max-width: 480px) {
+    .overlay h1 { font-size: 32px; }
+    .counter { font-size: 48px; }
+}
